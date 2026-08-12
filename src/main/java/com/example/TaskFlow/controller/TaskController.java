@@ -6,6 +6,7 @@ import com.example.TaskFlow.dto.TaskResponseDTO;
 import com.example.TaskFlow.service.TaskService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,8 +21,7 @@ public class TaskController {
     private final TaskService taskService;
 
     @PostMapping
-    public ResponseEntity<TaskResponseDTO> createTask(
-            @Valid @RequestBody TaskRequestDTO dto) {
+    public ResponseEntity<TaskResponseDTO> createTask(@Valid @RequestBody TaskRequestDTO dto) {
 
         TaskResponseDTO response = taskService.createTask(dto);
 
@@ -29,9 +29,22 @@ public class TaskController {
     }
 
     @GetMapping
-    public ResponseEntity<List<TaskResponseDTO>> getAllTasks() {
+    public ResponseEntity<Page<TaskResponseDTO>> getAllTasks(
 
-        return ResponseEntity.ok(taskService.getAllTasks());
+            @RequestParam(defaultValue = "0") int page,
+
+            @RequestParam(defaultValue = "5") int size,
+
+            @RequestParam(defaultValue = "id") String sortBy,
+
+            @RequestParam(defaultValue = "asc") String direction) {
+
+        return ResponseEntity.ok(
+                taskService.getAllTasks(
+                        page,
+                        size,
+                        sortBy,
+                        direction));
     }
 
     @GetMapping("/{id}")
