@@ -8,9 +8,12 @@ import com.example.TaskFlow.exception.TaskNotFoundException;
 import com.example.TaskFlow.mapper.TaskMapper;
 import com.example.TaskFlow.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -30,12 +33,21 @@ public class TaskServiceImpl implements TaskService {
     }
 
     @Override
-    public List<TaskResponseDTO> getAllTasks() {
+    public Page<TaskResponseDTO> getAllTasks(
+            int page,
+            int size,
+            String sortBy,
+            String direction) {
 
-        return repository.findAll()
-                .stream()
-                .map(mapper::toResponse)
-                .toList();
+        Sort sort = direction.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<Task> tasks = repository.findAll(pageable);
+
+        return tasks.map(mapper::toResponse);
     }
 
     @Override
