@@ -5,6 +5,8 @@ package com.example.TaskFlow.service;
 
 import com.example.TaskFlow.dto.TaskRequestDTO;
 import com.example.TaskFlow.dto.TaskResponseDTO;
+import com.example.TaskFlow.entity.Priority;
+import com.example.TaskFlow.entity.Status;
 import org.springframework.data.domain.Page;
 
 public interface TaskService {
@@ -15,7 +17,10 @@ public interface TaskService {
             int page,
             int size,
             String sortBy,
-            String direction
+            String direction,
+            String keyword,
+            Priority priority,
+            Status status
     );
     TaskResponseDTO getTaskById(Long id);
 

@@ -5,12 +5,33 @@ target/
 !**/src/test/**/target/
 
 .idea/
+# Maven
+
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+application-local.properties
+application-local.yml
 
 ### STS ###
 .apt_generated
-.classpath
 .factorypath
-.project
 .settings
 .springBeans
 .sts4-cache
@@ -18,7 +39,7 @@ target/
 ### IntelliJ IDEA ###
 .idea
 *.iws
-*.iml
+
 *.ipr
 
 ### NetBeans ###
@@ -31,5 +52,4 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
-.vscode/
+### VS Code ##

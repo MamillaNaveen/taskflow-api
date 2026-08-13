@@ -3,6 +3,8 @@ package com.example.TaskFlow.controller;
 
 import com.example.TaskFlow.dto.TaskRequestDTO;
 import com.example.TaskFlow.dto.TaskResponseDTO;
+import com.example.TaskFlow.entity.Priority;
+import com.example.TaskFlow.entity.Status;
 import com.example.TaskFlow.service.TaskService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -37,14 +39,25 @@ public class TaskController {
 
             @RequestParam(defaultValue = "id") String sortBy,
 
-            @RequestParam(defaultValue = "asc") String direction) {
+            @RequestParam(defaultValue = "asc") String direction,
+
+            @RequestParam(required = false) String keyword,
+
+            @RequestParam(required = false) Priority priority,
+
+            @RequestParam(required = false) Status status) {
 
         return ResponseEntity.ok(
                 taskService.getAllTasks(
                         page,
                         size,
                         sortBy,
-                        direction));
+                        direction,
+                        keyword,
+                        priority,
+                        status
+                )
+        );
     }
 
     @GetMapping("/{id}")
